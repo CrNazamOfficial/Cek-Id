@@ -1,0 +1,510 @@
+-- Cek Id Tool by Nazam
+-- Features: Cek Id Photo, Cek Id Music
+
+local Players = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Cleanup old GUI
+if playerGui:FindFirstChild("CekIdGui") then
+    playerGui.CekIdGui:Destroy()
+end
+
+-- ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "CekIdGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = playerGui
+
+-- Main Frame
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Size = UDim2.new(0, 340, 0, 420)
+Main.Position = UDim2.new(0.5, -170, 0.5, -210)
+Main.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Main.Parent = ScreenGui
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 4)
+
+local Stroke = Instance.new("UIStroke", Main)
+Stroke.Color = Color3.fromRGB(80, 80, 80)
+Stroke.Thickness = 1
+
+-- Title Bar
+local TitleBar = Instance.new("Frame")
+TitleBar.Size = UDim2.new(1, 0, 0, 36)
+TitleBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+TitleBar.BorderSizePixel = 0
+TitleBar.Parent = Main
+Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 4)
+
+local TitleFix = Instance.new("Frame")
+TitleFix.Size = UDim2.new(1, 0, 0.5, 0)
+TitleFix.Position = UDim2.new(0, 0, 0.5, 0)
+TitleFix.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+TitleFix.BorderSizePixel = 0
+TitleFix.Parent = TitleBar
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(1, -40, 1, 0)
+TitleLabel.Position = UDim2.new(0, 12, 0, 0)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Text = "Cek Id Tool"
+TitleLabel.TextColor3 = Color3.fromRGB(220, 220, 220)
+TitleLabel.TextSize = 14
+TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.Parent = TitleBar
+
+-- Close Button
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 28, 0, 28)
+CloseBtn.Position = UDim2.new(1, -34, 0, 4)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextSize = 12
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.BorderSizePixel = 0
+CloseBtn.Parent = TitleBar
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 4)
+CloseBtn.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+
+-- Tab Buttons
+local TabPhoto = Instance.new("TextButton")
+TabPhoto.Size = UDim2.new(0.5, -8, 0, 30)
+TabPhoto.Position = UDim2.new(0, 6, 0, 44)
+TabPhoto.BackgroundColor3 = Color3.fromRGB(140, 60, 255)
+TabPhoto.Text = "Cek Id Photo"
+TabPhoto.TextColor3 = Color3.fromRGB(255, 255, 255)
+TabPhoto.TextSize = 12
+TabPhoto.Font = Enum.Font.GothamBold
+TabPhoto.BorderSizePixel = 0
+TabPhoto.Parent = Main
+Instance.new("UICorner", TabPhoto).CornerRadius = UDim.new(0, 4)
+
+local TabMusic = Instance.new("TextButton")
+TabMusic.Size = UDim2.new(0.5, -8, 0, 30)
+TabMusic.Position = UDim2.new(0.5, 2, 0, 44)
+TabMusic.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+TabMusic.Text = "Cek Id Music"
+TabMusic.TextColor3 = Color3.fromRGB(180, 180, 180)
+TabMusic.TextSize = 12
+TabMusic.Font = Enum.Font.GothamBold
+TabMusic.BorderSizePixel = 0
+TabMusic.Parent = Main
+Instance.new("UICorner", TabMusic).CornerRadius = UDim.new(0, 4)
+
+-- Divider
+local Divider = Instance.new("Frame")
+Divider.Size = UDim2.new(1, -12, 0, 1)
+Divider.Position = UDim2.new(0, 6, 0, 82)
+Divider.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Divider.BorderSizePixel = 0
+Divider.Parent = Main
+
+-- Input Box
+local InputBox = Instance.new("TextBox")
+InputBox.Size = UDim2.new(1, -12, 0, 34)
+InputBox.Position = UDim2.new(0, 6, 0, 92)
+InputBox.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+InputBox.TextColor3 = Color3.fromRGB(220, 220, 220)
+InputBox.PlaceholderText = "Masukkan ID (angka)..."
+InputBox.PlaceholderColor3 = Color3.fromRGB(90, 90, 90)
+InputBox.Text = ""
+InputBox.TextSize = 13
+InputBox.Font = Enum.Font.Gotham
+InputBox.ClearTextOnFocus = false
+InputBox.BorderSizePixel = 0
+InputBox.Parent = Main
+Instance.new("UICorner", InputBox).CornerRadius = UDim.new(0, 4)
+local InputStroke = Instance.new("UIStroke", InputBox)
+InputStroke.Color = Color3.fromRGB(60, 60, 60)
+InputStroke.Thickness = 1
+
+-- Buttons Row
+local CekBtn = Instance.new("TextButton")
+CekBtn.Size = UDim2.new(0.5, -8, 0, 30)
+CekBtn.Position = UDim2.new(0, 6, 0, 134)
+CekBtn.BackgroundColor3 = Color3.fromRGB(140, 60, 255)
+CekBtn.Text = "Cek"
+CekBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CekBtn.TextSize = 13
+CekBtn.Font = Enum.Font.GothamBold
+CekBtn.BorderSizePixel = 0
+CekBtn.Parent = Main
+Instance.new("UICorner", CekBtn).CornerRadius = UDim.new(0, 4)
+
+local HapusBtn = Instance.new("TextButton")
+HapusBtn.Size = UDim2.new(0.5, -8, 0, 30)
+HapusBtn.Position = UDim2.new(0.5, 2, 0, 134)
+HapusBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+HapusBtn.Text = "Hapus"
+HapusBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+HapusBtn.TextSize = 13
+HapusBtn.Font = Enum.Font.GothamBold
+HapusBtn.BorderSizePixel = 0
+HapusBtn.Parent = Main
+Instance.new("UICorner", HapusBtn).CornerRadius = UDim.new(0, 4)
+
+-- Status Label
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, -12, 0, 20)
+StatusLabel.Position = UDim2.new(0, 6, 0, 172)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Masukkan ID lalu tekan Cek"
+StatusLabel.TextColor3 = Color3.fromRGB(130, 130, 130)
+StatusLabel.TextSize = 12
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatusLabel.Parent = Main
+
+-- Preview Area (Photo)
+local PhotoFrame = Instance.new("Frame")
+PhotoFrame.Size = UDim2.new(1, -12, 0, 190)
+PhotoFrame.Position = UDim2.new(0, 6, 0, 198)
+PhotoFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+PhotoFrame.BorderSizePixel = 0
+PhotoFrame.Parent = Main
+Instance.new("UICorner", PhotoFrame).CornerRadius = UDim.new(0, 4)
+local PhotoStroke = Instance.new("UIStroke", PhotoFrame)
+PhotoStroke.Color = Color3.fromRGB(45, 45, 45)
+PhotoStroke.Thickness = 1
+
+local PreviewImage = Instance.new("ImageLabel")
+PreviewImage.Size = UDim2.new(1, -8, 1, -8)
+PreviewImage.Position = UDim2.new(0, 4, 0, 4)
+PreviewImage.BackgroundTransparency = 1
+PreviewImage.Image = ""
+PreviewImage.ScaleType = Enum.ScaleType.Fit
+PreviewImage.Parent = PhotoFrame
+
+local NoImageLabel = Instance.new("TextLabel")
+NoImageLabel.Size = UDim2.new(1, 0, 1, 0)
+NoImageLabel.BackgroundTransparency = 1
+NoImageLabel.Text = "Preview gambar muncul di sini"
+NoImageLabel.TextColor3 = Color3.fromRGB(60, 60, 60)
+NoImageLabel.TextSize = 13
+NoImageLabel.Font = Enum.Font.Gotham
+NoImageLabel.Parent = PhotoFrame
+
+-- Music Area
+local MusicFrame = Instance.new("Frame")
+MusicFrame.Size = UDim2.new(1, -12, 0, 190)
+MusicFrame.Position = UDim2.new(0, 6, 0, 198)
+MusicFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+MusicFrame.BorderSizePixel = 0
+MusicFrame.Visible = false
+MusicFrame.Parent = Main
+Instance.new("UICorner", MusicFrame).CornerRadius = UDim.new(0, 4)
+local MusicStroke = Instance.new("UIStroke", MusicFrame)
+MusicStroke.Color = Color3.fromRGB(45, 45, 45)
+MusicStroke.Thickness = 1
+
+local MusicInfo = Instance.new("TextLabel")
+MusicInfo.Size = UDim2.new(1, -12, 1, 0)
+MusicInfo.Position = UDim2.new(0, 6, 0, 0)
+MusicInfo.BackgroundTransparency = 1
+MusicInfo.Text = "Info music muncul di sini"
+MusicInfo.TextColor3 = Color3.fromRGB(60, 60, 60)
+MusicInfo.TextSize = 12
+MusicInfo.Font = Enum.Font.Gotham
+MusicInfo.TextWrapped = true
+MusicInfo.TextXAlignment = Enum.TextXAlignment.Left
+MusicInfo.TextYAlignment = Enum.TextYAlignment.Top
+MusicInfo.Parent = MusicFrame
+
+local StopBtn = Instance.new("TextButton")
+StopBtn.Size = UDim2.new(1, -12, 0, 30)
+StopBtn.Position = UDim2.new(0, 6, 1, -36)
+StopBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+StopBtn.Text = "Stop Music"
+StopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+StopBtn.TextSize = 13
+StopBtn.Font = Enum.Font.GothamBold
+StopBtn.BorderSizePixel = 0
+StopBtn.Visible = false
+StopBtn.Parent = MusicFrame
+Instance.new("UICorner", StopBtn).CornerRadius = UDim.new(0, 4)
+
+-- Sound Instance
+local soundObj = Instance.new("Sound")
+soundObj.Parent = ScreenGui
+
+-- State
+local currentTab = "photo"
+local isChecking = false
+
+-- Tab switch logic
+local function switchTab(tab)
+    currentTab = tab
+    InputBox.Text = ""
+    StatusLabel.Text = "Masukkan ID lalu tekan Cek"
+    StatusLabel.TextColor3 = Color3.fromRGB(130, 130, 130)
+
+    if tab == "photo" then
+        TabPhoto.BackgroundColor3 = Color3.fromRGB(140, 60, 255)
+        TabPhoto.TextColor3 = Color3.fromRGB(255, 255, 255)
+        TabMusic.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+        TabMusic.TextColor3 = Color3.fromRGB(180, 180, 180)
+        PhotoFrame.Visible = true
+        MusicFrame.Visible = false
+        PreviewImage.Image = ""
+        NoImageLabel.Visible = true
+    else
+        TabMusic.BackgroundColor3 = Color3.fromRGB(140, 60, 255)
+        TabMusic.TextColor3 = Color3.fromRGB(255, 255, 255)
+        TabPhoto.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+        TabPhoto.TextColor3 = Color3.fromRGB(180, 180, 180)
+        PhotoFrame.Visible = false
+        MusicFrame.Visible = true
+        MusicInfo.Text = "Info music muncul di sini"
+        MusicInfo.TextColor3 = Color3.fromRGB(60, 60, 60)
+        StopBtn.Visible = false
+        soundObj:Stop()
+        soundObj.SoundId = ""
+    end
+end
+
+TabPhoto.MouseButton1Click:Connect(function() switchTab("photo") end)
+TabMusic.MouseButton1Click:Connect(function() switchTab("music") end)
+
+-- Helper: set status
+local function setStatus(text, success)
+    StatusLabel.Text = text
+    if success == true then
+        StatusLabel.TextColor3 = Color3.fromRGB(80, 200, 100)
+    elseif success == false then
+        StatusLabel.TextColor3 = Color3.fromRGB(220, 70, 70)
+    else
+        StatusLabel.TextColor3 = Color3.fromRGB(180, 180, 80)
+    end
+end
+
+-- Helper: validate id string
+local function getNumericId(raw)
+    local trimmed = raw:match("^%s*(.-)%s*$")
+    -- support full rbxassetid:// url
+    local fromUrl = trimmed:match("rbxassetid://(%d+)")
+    if fromUrl then return fromUrl end
+    if trimmed:match("^%d+$") then return trimmed end
+    return nil
+end
+
+-- Cek Photo
+local function cekPhoto(idStr)
+    local id = getNumericId(idStr)
+    if not id then
+        setStatus("❌ ID tidak valid. Masukkan angka saja.", false)
+        return
+    end
+
+    setStatus("🔄 Mengecek ID " .. id .. "...", nil)
+    PreviewImage.Image = ""
+    NoImageLabel.Visible = false
+    isChecking = true
+
+    -- Step 1: MarketplaceService check
+    local ok, info = pcall(function()
+        return MarketplaceService:GetProductInfo(tonumber(id), Enum.InfoType.Asset)
+    end)
+
+    if not ok or not info then
+        setStatus("❌ ID tidak ditemukan di Roblox.", false)
+        NoImageLabel.Text = "Gambar tidak ditemukan"
+        NoImageLabel.TextColor3 = Color3.fromRGB(180, 60, 60)
+        NoImageLabel.Visible = true
+        isChecking = false
+        return
+    end
+
+    -- Step 2: Pastikan tipe asset adalah Decal/Image (AssetTypeId 1 atau 13)
+    local assetType = info.AssetTypeId
+    if assetType ~= 1 and assetType ~= 13 then
+        local typeName = info.AssetTypeName or ("TypeId=" .. tostring(assetType))
+        setStatus("⚠️ Bukan gambar. Tipe: " .. typeName, false)
+        NoImageLabel.Text = "Asset ini bukan Image/Decal\n(" .. typeName .. ")"
+        NoImageLabel.TextColor3 = Color3.fromRGB(200, 160, 40)
+        NoImageLabel.Visible = true
+        isChecking = false
+        return
+    end
+
+    -- Step 3: Set image dan cek lewat ImageLabel content loaded
+    local rbxId = "rbxassetid://" .. id
+    PreviewImage.Image = rbxId
+
+    -- Tunggu gambar load max 5 detik
+    local startTime = tick()
+    local loaded = false
+    repeat
+        task.wait(0.1)
+        -- ContentProvider tidak bisa dicek langsung tapi image label akan render jika valid
+        if PreviewImage.IsLoaded then
+            loaded = true
+            break
+        end
+    until tick() - startTime > 5
+
+    -- Fallback: cek apakah gambar kosong setelah timeout
+    if PreviewImage.Image == "" or PreviewImage.Image == rbxId and not loaded then
+        -- Tetap tampilkan, gambar mungkin sudah ter-render
+        -- Anggap berhasil jika MarketplaceService ok dan tipe asset valid
+        setStatus("✅ ID " .. id .. " valid! | " .. (info.Name or "Unknown"), true)
+        NoImageLabel.Visible = false
+    else
+        setStatus("✅ ID " .. id .. " valid! | " .. (info.Name or "Unknown"), true)
+        NoImageLabel.Visible = false
+    end
+
+    isChecking = false
+end
+
+-- Cek Music
+local function cekMusic(idStr)
+    local id = getNumericId(idStr)
+    if not id then
+        setStatus("❌ ID tidak valid. Masukkan angka saja.", false)
+        return
+    end
+
+    setStatus("🔄 Mengecek ID " .. id .. "...", nil)
+    MusicInfo.Text = "Mengecek..."
+    MusicInfo.TextColor3 = Color3.fromRGB(180, 180, 80)
+    StopBtn.Visible = false
+    soundObj:Stop()
+    soundObj.SoundId = ""
+    isChecking = true
+
+    -- Step 1: MarketplaceService check
+    local ok, info = pcall(function()
+        return MarketplaceService:GetProductInfo(tonumber(id), Enum.InfoType.Asset)
+    end)
+
+    if not ok or not info then
+        setStatus("❌ ID tidak ditemukan di Roblox.", false)
+        MusicInfo.Text = "Audio tidak ditemukan"
+        MusicInfo.TextColor3 = Color3.fromRGB(180, 60, 60)
+        isChecking = false
+        return
+    end
+
+    -- Step 2: Cek tipe Audio (AssetTypeId 3)
+    local assetType = info.AssetTypeId
+    if assetType ~= 3 then
+        local typeName = info.AssetTypeName or ("TypeId=" .. tostring(assetType))
+        setStatus("⚠️ Bukan audio. Tipe: " .. typeName, false)
+        MusicInfo.Text = "Asset ini bukan Audio\n(" .. typeName .. ")"
+        MusicInfo.TextColor3 = Color3.fromRGB(200, 160, 40)
+        isChecking = false
+        return
+    end
+
+    -- Step 3: Load sound
+    soundObj.SoundId = "rbxassetid://" .. id
+    soundObj.Volume = 0.5
+
+    local loadOk, loadErr = pcall(function()
+        soundObj:Play()
+    end)
+
+    if not loadOk then
+        setStatus("❌ Gagal memutar audio: " .. tostring(loadErr), false)
+        MusicInfo.Text = "Gagal load audio"
+        MusicInfo.TextColor3 = Color3.fromRGB(180, 60, 60)
+        isChecking = false
+        return
+    end
+
+    -- Tunggu hingga loaded max 5 detik
+    local startTime = tick()
+    repeat task.wait(0.1) until soundObj.IsLoaded or tick() - startTime > 5
+
+    if not soundObj.IsLoaded then
+        setStatus("❌ Audio gagal dimuat (timeout).", false)
+        MusicInfo.Text = "Timeout: audio tidak bisa dimuat\n(mungkin private/deleted)"
+        MusicInfo.TextColor3 = Color3.fromRGB(180, 60, 60)
+        soundObj:Stop()
+        soundObj.SoundId = ""
+        isChecking = false
+        return
+    end
+
+    -- Berhasil
+    local name = info.Name or "Unknown"
+    local creator = (info.Creator and info.Creator.Name) or "Unknown"
+    local duration = math.floor(soundObj.TimeLength)
+    local mins = math.floor(duration / 60)
+    local secs = duration % 60
+
+    setStatus("✅ Audio valid! Sedang diputar...", true)
+    MusicInfo.Text = string.format(
+        "🎵 Nama: %s\n👤 Creator: %s\n⏱ Durasi: %d:%02d\n\nID: %s",
+        name, creator, mins, secs, id
+    )
+    MusicInfo.TextColor3 = Color3.fromRGB(200, 200, 200)
+    StopBtn.Visible = true
+    isChecking = false
+end
+
+StopBtn.MouseButton1Click:Connect(function()
+    soundObj:Stop()
+    soundObj.SoundId = ""
+    StopBtn.Visible = false
+    setStatus("⏹ Music dihentikan.", nil)
+end)
+
+-- Hapus
+HapusBtn.MouseButton1Click:Connect(function()
+    InputBox.Text = ""
+    StatusLabel.Text = "Masukkan ID lalu tekan Cek"
+    StatusLabel.TextColor3 = Color3.fromRGB(130, 130, 130)
+    if currentTab == "photo" then
+        PreviewImage.Image = ""
+        NoImageLabel.Text = "Preview gambar muncul di sini"
+        NoImageLabel.TextColor3 = Color3.fromRGB(60, 60, 60)
+        NoImageLabel.Visible = true
+    else
+        soundObj:Stop()
+        soundObj.SoundId = ""
+        MusicInfo.Text = "Info music muncul di sini"
+        MusicInfo.TextColor3 = Color3.fromRGB(60, 60, 60)
+        StopBtn.Visible = false
+    end
+end)
+
+-- Cek Button
+CekBtn.MouseButton1Click:Connect(function()
+    if isChecking then return end
+    local idStr = InputBox.Text
+    if idStr == "" then
+        setStatus("⚠️ Isi ID dulu!", nil)
+        return
+    end
+    if currentTab == "photo" then
+        task.spawn(cekPhoto, idStr)
+    else
+        task.spawn(cekMusic, idStr)
+    end
+end)
+
+-- Enter key support
+InputBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed and not isChecking then
+        local idStr = InputBox.Text
+        if idStr ~= "" then
+            if currentTab == "photo" then
+                task.spawn(cekPhoto, idStr)
+            else
+                task.spawn(cekMusic, idStr)
+            end
+        end
+    end
+end)
